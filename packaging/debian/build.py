@@ -655,6 +655,7 @@ def stage_host(work, hp, arch, ident):
         ("viewer/viewer-headless", host / "usr/libexec/beanjar/viewer-headless"),
         ("media-helper/media-helper", host / "usr/libexec/beanjar/media-helper"),
         ("network/beanjar-lan-helper", host / "usr/libexec/beanjar/beanjar-lan-helper"),
+        ("network/beanjar-slirp", host / "usr/libexec/beanjar/beanjar-slirp"),
         ("network/beanjar-relay", host / "usr/libexec/beanjar/beanjar-relay"),
         # the virtual USB camera and its usbipdcpp libraries, found beside it ($ORIGIN)
         ("virtcam/beanjar-virtcam", h / "virtcam/beanjar-virtcam"),

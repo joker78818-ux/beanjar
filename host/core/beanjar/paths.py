@@ -134,6 +134,8 @@ class Tree:
                 return "/usr/libexec/beanjar/media-helper"
             if p == ("network", "beanjar-lan-helper"):
                 return "/usr/libexec/beanjar/beanjar-lan-helper"
+            if p == ("network", "beanjar-slirp"):
+                return "/usr/libexec/beanjar/beanjar-slirp"
             if p == ("network", "beanjar-relay"):
                 return "/usr/libexec/beanjar/beanjar-relay"
             if p == ("virtpad", "beanjar-virtpad"):

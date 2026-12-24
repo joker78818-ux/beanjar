@@ -5,6 +5,7 @@
 
 import importlib.util
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -295,6 +296,50 @@ def _publish(tmp_path, arch, x86_64=True, qemu_user=("arm64", "amd64")):
         programs = ["bin/qemu-arm"] + (["bin/qemu-aarch64"] if guest == "amd64" else [])
         _vendor_tree(hp / directory, "qemu-user", guest, programs, "10.0.2+beanjar1")
     return hp
+
+
+def _published_helpers():
+    """The native files the host build publishes (their build/ paths), from its meson.build files."""
+    found = set()
+    for directory in ("helpers", "viewer", "vnc"):
+        for meson in (TOP / "host" / directory).rglob("meson.build"):
+            found.update(re.findall(r"\['file',[^,]+,\s*'([^']+)'\]", meson.read_text()))
+    return sorted(found)
+
+
+def test_every_published_helper_is_packaged_where_paths_looks(tmp_path):
+    """Each native file the host build publishes is, installed, where paths.py resolves it: in
+    beanjar or beanjar-vnc, never the user's cache, which no package fills."""
+    build = _build_module()
+    # a bring-up tool run by hand from a checkout (host/helpers/kvm/haltpoll.py)
+    checkout_only = {"kvm/libkvm-haltpoll.so"}
+    published = _published_helpers()
+    assert "network/beanjar-relay" in published
+    hp = tmp_path / "publish"
+    for name in published:
+        _elf(hp / name, "arm64")
+    for program in ("ffmpeg-helper", "virglrenderer", "ffmpeg", "neatvnc"):
+        _vendor_tree(hp / program, program, "arm64", ["lib/lib.so.1"])
+    host, vnc = build.stage_host(
+        tmp_path / "work", hp, "arm64", {"version": "1.2.3", "commit": "0" * 40}
+    )
+    top = tmp_path / "installed"
+    top.mkdir()
+    (top / "installation.toml").write_text('version="test"\n')
+    tree = paths.Tree(top)
+    missing = []
+    for name in published:
+        if name in checkout_only:
+            continue
+        with mock.patch.dict(os.environ, XDG_CACHE_HOME=str(tmp_path / "cache")):
+            path = Path(tree.build(*name.split("/")))
+        if path.is_relative_to(top):  # /usr/lib/beanjar's own
+            staged = [host / build.PREFIX / path.relative_to(top)]
+        else:
+            staged = [root / path.relative_to("/") for root in (host, vnc)]
+        if path.is_relative_to(tmp_path / "cache") or not any(f.is_file() for f in staged):
+            missing.append(f"{name} -> {path}")
+    assert not missing, missing
 
 
 def _files(root):
