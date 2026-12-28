@@ -56,6 +56,13 @@ cd android
 Or open the `android/` folder in Android Studio and press Run. The Gradle wrapper (8.9) is
 committed; no `local.properties` should be committed (the `.gitignore` covers it).
 
+**CI:** [`.github/workflows/android.yml`](../.github/workflows/android.yml) builds the debug and
+release APKs on every push touching `android/` (and on demand via *Run workflow*). Download the
+APKs from the run's **Artifacts** section — `beanjar-android-debug` / `beanjar-android-release` —
+handy when you can't run Android Studio yourself. Compile errors are surfaced as check
+annotations on the run. (The release APK is signed with the debug key: fine for sideloading and
+testing, not for Play Store distribution.)
+
 ## Connecting to your host
 
 On the PC running Beanjar:
