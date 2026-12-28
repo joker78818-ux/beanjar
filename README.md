@@ -104,6 +104,15 @@ beanjar stop tv1
 
 `beanjar --help` lists every command.
 
+## Android app
+
+[`android/`](android/README.md) contains **Beanjar for Android**, an unofficial Material 3 client
+(Kotlin + Jetpack Compose) for a `beanjar-web` host: browse and start/stop your TVs, watch the
+live picture, and drive them with a native Magic Remote rendered from each VM's `layout.json`.
+The emulator itself stays on the PC — the app talks to the host over the same HTTP/WebSocket API
+as the web viewer, and runs a fully interactive demo library with no host at all. See
+[`android/README.md`](android/README.md) for building and connecting.
+
 ## Documentation
 
 - [Using Beanjar](docs/user/README.md): getting started, VMs, the viewer and remote, installing apps, logs and the traffic inspector.

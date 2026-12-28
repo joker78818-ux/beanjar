@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="beanjar_bg">#0C1411</color>
+    <color name="beanjar_surface">#13211C</color>
+    <color name="beanjar_primary">#1B8A6B</color>
+    <color name="beanjar_primary_dark">#0F5C46</color>
+    <color name="beanjar_accent">#7FE3C4</color>
+</resources>

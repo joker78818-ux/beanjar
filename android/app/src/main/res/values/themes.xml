@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Used only for the launch background and system chrome before Compose takes over. -->
+    <style name="Theme.Beanjar" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/beanjar_bg</item>
+        <item name="android:colorBackground">@color/beanjar_bg</item>
+        <item name="android:statusBarColor">@color/beanjar_bg</item>
+        <item name="android:navigationBarColor">@color/beanjar_bg</item>
+        <item name="android:colorPrimary">@color/beanjar_primary</item>
+        <item name="android:colorAccent">@color/beanjar_primary</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowTranslucentStatus">false</item>
+        <item name="android:windowTranslucentNavigation">false</item>
+    </style>
+</resources>

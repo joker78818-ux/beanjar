@@ -1,0 +1,66 @@
+<resources>
+    <string name="app_name">Beanjar</string>
+    <string name="app_tagline">webOS TV emulator, in your pocket</string>
+
+    <string name="nav_dashboard">Library</string>
+    <string name="nav_settings">Connections</string>
+
+    <string name="search_hint">Search VMs, hosts, tags…</string>
+    <string name="filter_all">All</string>
+    <string name="filter_running">Running</string>
+    <string name="filter_off">Off</string>
+
+    <string name="empty_title">No TVs yet</string>
+    <string name="empty_body">Add a Beanjar host to see its virtual webOS TVs here, or explore the demo library.</string>
+    <string name="add_host">Add host</string>
+    <string name="try_demo">Explore demo</string>
+
+    <string name="start">Start</string>
+    <string name="stop">Stop</string>
+    <string name="open">Open</string>
+    <string name="running_first">Running first</string>
+
+    <string name="state_running">Running</string>
+    <string name="state_starting">Starting</string>
+    <string name="state_stopping">Stopping</string>
+    <string name="state_off">Off</string>
+    <string name="state_error">Error</string>
+
+    <string name="viewer_no_preview">No preview</string>
+    <string name="remote">Remote</string>
+    <string name="remote_status_connected">Remote connected</string>
+    <string name="remote_status_connecting">Connecting remote…</string>
+    <string name="remote_status_error">Remote unavailable</string>
+    <string name="back">Back</string>
+    <string name="fullscreen">Fullscreen</string>
+    <string name="screenshot">Screenshot</string>
+    <string name="more">More</string>
+    <string name="stop_vm">Stop TV</string>
+    <string name="confirm_stop_title">Stop this TV?</string>
+    <string name="confirm_stop_body">Send the power-off signal and wait for webOS to shut down. Unplug kills it at once and may lose data.</string>
+    <string name="power_off">Power off</string>
+    <string name="unplug">Unplug</string>
+    <string name="cancel">Cancel</string>
+
+    <string name="settings_title">Connections</string>
+    <string name="theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="dynamic_color">Material You colours</string>
+    <string name="hosts">Hosts</string>
+    <string name="add_connection">Add connection</string>
+    <string name="edit_connection">Edit connection</string>
+    <string name="delete_connection">Delete</string>
+    <string name="connection_name">Name</string>
+    <string name="connection_url">Server URL</string>
+    <string name="connection_url_hint">https://beanjar.example.com</string>
+    <string name="connection_auth">Authentication</string>
+    <string name="auth_token">Access token</string>
+    <string name="auth_none">No auth (LAN / tunnel)</string>
+    <string name="auth_password">Password</string>
+    <string name="save">Save</string>
+    <string name="about">About</string>
+    <string name="about_body">Beanjar is free software (GPL-2.0-or-later). This Android app is an unofficial client for a Beanjar host; it does not contain, fetch or emulate any LG firmware, keys or apps. Beanjar is not affiliated with LG Electronics.</string>
+    <string name="disclaimer_firmware">You supply your own firmware. No LG files ship with Beanjar.</string>
+</resources>
